@@ -4149,7 +4149,7 @@ function renderSummary(d) {
     if (summary.highlight) {
 
 
-      heroEl.innerHTML = '<span class="hero-tag">⚡ 本周焦点</span><div class="hero-content">' + escHTML(summary.highlight) + '</div>';
+      heroEl.innerHTML = '<span class="hero-tag">⚡ 本周焦点</span><div class="hero-content">' + richText(summary.highlight) + '</div>';
 
 
     } else {
@@ -6769,6 +6769,17 @@ function escHTML(s) { if (!s) return ''; return String(s).replace(/&/g,'&amp;').
 
 
 function escAttr(s) { return escHTML(s); }
+
+
+// 只放行报告正文里用到的少量标签（<b>/<br>/<span class="hl">），其余一律转义
+function richText(s) {
+  var t = escHTML(s);
+  t = t.replace(/&lt;(\/?)(b|strong|em|i)&gt;/g, '<$1$2>');
+  t = t.replace(/&lt;br\s*\/?&gt;/g, '<br>');
+  t = t.replace(/&lt;span class=&quot;hl&quot;&gt;/g, '<span class="hl">');
+  t = t.replace(/&lt;\/span&gt;/g, '</span>');
+  return t;
+}
 
 
 function drawChannelChart(data) {
